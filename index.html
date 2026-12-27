@@ -57,14 +57,6 @@
       text-underline-offset: 5px;
     }
 
-    .script {
-      font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
-      font-size: 1.16em;
-      font-weight: 500;
-      font-style: italic;
-      letter-spacing: 0.01em;
-    }
-
     .italic { font-style: italic; }
 
     .strong {
@@ -107,7 +99,48 @@
     }
 
     .next-steps h2 { margin-top: 0; }
-    .next-steps p { margin: 1em 0; }
+    .next-steps ul {
+      margin: 1.2em 0 0;
+      padding-left: 1.35em;
+    }
+
+    .next-steps li {
+      margin: 0.85em 0;
+      padding-left: 0.25em;
+    }
+
+    .next-steps li::marker { color: #C58D72; }
+
+    .site-footer {
+      background: #ECE2D0;
+      color: #131b39;
+      padding: 64px 34px 72px;
+    }
+
+    .site-footer a { color: #131b39; }
+
+    .footer-inner {
+      width: min(1050px, 100%);
+      margin: 0 auto;
+    }
+
+    .site-footer h2 {
+      margin: 0 0 0.5em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .site-footer p { margin: 0.6em 0; }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em 1.4em;
+      margin-top: 1.2em;
+    }
+
+    .contact-links a { text-underline-offset: 4px; }
 
     @media (max-width: 900px) {
       .page { padding: 30px 22px 60px; }
@@ -123,6 +156,7 @@
       }
 
       .feature-copy { font-size: 1.2rem; }
+      .site-footer { padding: 46px 22px 54px; }
     }
   </style>
 </head>
@@ -132,23 +166,23 @@
 
     <section class="feature">
       <div class="feature-copy">
-        <p><span class="strong">Do you experience <span class="keyword">severe abdominal pain or nausea</span></span> without a clear cause? Or do your diagnoses not explain the severity? <span class="script">Then you have come to the right place.</span></p>
+        <p><span class="strong">Do you experience <span class="keyword">severe abdominal pain or nausea</span></span> without a clear cause? Or do your diagnoses not explain the severity? <span class="soft-emphasis">Then you have come to the right place.</span></p>
       </div>
       <img src="3.png" alt="Medical collage">
     </section>
 
     <section class="feature">
       <div class="feature-copy">
-        <p>Let’s take a <span class="soft-emphasis">deep dive into the problem.</span> <span class="strong">Forget trigger foods and elimination diets.</span> What if the only real pattern to your symptoms is <span class="script">pure physics</span>—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain <span class="keyword italic">volume threshold</span>?</p>
+        <p>Let’s take a <span class="soft-emphasis">deep dive into the problem.</span> <span class="strong">Forget trigger foods and elimination diets.</span> What if the only real pattern to your symptoms is <span class="soft-emphasis">pure physics</span>—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain <span class="keyword italic">volume threshold</span>?</p>
 
-        <p><span class="italic">In scientific jargon,</span> you might have encountered the words <span class="keyword italic">visceral hypersensitivity</span>, <span class="keyword">IBS</span>, or <span class="soft-emphasis">gastric accommodation.</span> This knowledge alone has not really helped you till now — <span class="script">which is, dear reader, why you and I meet here.</span></p>
+        <p><span class="italic">In scientific jargon,</span> you might have encountered the words <span class="keyword italic">visceral hypersensitivity</span>, <span class="keyword">IBS</span>, or <span class="soft-emphasis">gastric accommodation.</span> This knowledge alone has not really helped you till now — <span class="soft-emphasis">which is, dear reader, why you and I meet here.</span></p>
       </div>
       <img src="4.png" alt="Medical collage">
     </section>
 
     <section class="feature">
       <div class="feature-copy">
-        <p><span class="script">Together, as a group, as a collective,</span> where we all join forces, we can gather <span class="strong">experience, knowledge, and off-label treatment options</span>, blacklist doctors, and be a light in the maze of the bureaucratic government.</p>
+        <p><span class="soft-emphasis">Together, as a group, as a collective,</span> where we all join forces, we can gather <span class="strong">experience, knowledge, and off-label treatment options</span>, blacklist doctors, and be a light in the maze of the bureaucratic government.</p>
 
         <p>You would not have to do anything more than to <span class="soft-emphasis">show up with what you already know.</span> When one of us finds a puzzle piece — a new treatment, an interesting paper, a helpful doctor — <span class="italic">they will let the others know.</span></p>
       </div>
@@ -156,12 +190,29 @@
     </section>
 
     <section class="next-steps">
-      <h2><span class="script">Next steps</span> towards your <span class="soft-emphasis">healing era</span></h2>
-      <p><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat"><span class="strong">Hop onto the community chat</span></a></p>
-      <p><a href="#problem"><span class="italic">Dig into the lore behind this site</span></a></p>
-      <p><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto"><span class="script">Read the Volume Intolerance Manifesto</span> (its not long, I promise)</a></p>
-      <p>Meat Plumbing · Debugging the human plumbing system</p>
+      <h2><span class="soft-emphasis">Next steps</span> towards your <span class="soft-emphasis">healing era</span></h2>
+      <ul>
+        <li><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat"><span class="strong">Hop onto the community chat</span></a></li>
+        <li><a href="#problem"><span class="italic">Dig into the lore behind this site</span></a></li>
+        <li><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto"><span class="soft-emphasis">Read the Volume Intolerance Manifesto</span> (its not long, I promise)</a></li>
+      </ul>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <h2>Contact me (Marlene)</h2>
+      <p>Always here to listen to your rants, screams or criticism.</p>
+      <p>You can reach me via mail:</p>
+      <p><a href="mailto:volumeintolerance@gmail.com">volumeintolerance@gmail.com</a></p>
+      <div class="contact-links">
+        <a href="https://www.reddit.com/user/VolumeIntolerance/" target="_blank" rel="noopener noreferrer">Reddit</a>
+        <a href="https://www.instagram.com/volumethreshold/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@volumethreshold" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61590627556135" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+      <p style="margin-top:2.5em;">Meat Plumbing · Debugging the human plumbing system</p>
+    </div>
+  </footer>
 </body>
 </html>
