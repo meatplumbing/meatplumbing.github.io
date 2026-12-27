@@ -48,16 +48,23 @@
 
     .feature img {
       display: block;
-      width: 100%;
+      position: relative;
+      z-index: 1;
+      width: 115%;
+      max-width: none;
       height: auto;
       object-fit: contain;
     }
+
+    .feature.reverse img { margin-left: -15%; }
 
     .feature:nth-of-type(2) img { transform: rotate(-2deg); }
     .feature:nth-of-type(3) img { transform: rotate(2deg); }
     .feature:nth-of-type(4) img { transform: rotate(-1.5deg); }
 
     .feature-copy {
+      position: relative;
+      z-index: 2;
       max-width: 590px;
       font-size: clamp(1.05rem, 1.35vw, 1.35rem);
     }
@@ -93,6 +100,12 @@
         grid-template-columns: minmax(0, 1fr);
         row-gap: 30px;
         margin-bottom: 100px;
+      }
+
+      .feature img {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
       }
 
       .feature-copy { max-width: none; }
