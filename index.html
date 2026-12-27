@@ -21,7 +21,7 @@
     a { color: #ECE2D0; }
 
     .page {
-      width: min(1700px, 100%);
+      width: min(1500px, 100%);
       margin: 0 auto;
       padding: 54px 34px 90px;
     }
@@ -35,47 +35,35 @@
     }
 
     .feature {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      column-gap: clamp(48px, 8vw, 130px);
-      margin: 0 0 190px;
+      gap: 42px;
+      margin: 0 0 150px;
     }
-
-    .feature.reverse {
-      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
-    }
-
-    .feature img {
-      display: block;
-      position: relative;
-      z-index: 1;
-      width: 115%;
-      max-width: none;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .feature.reverse img { margin-left: -15%; }
-
-    .feature:nth-of-type(2) img { transform: rotate(-2deg); }
-    .feature:nth-of-type(3) img { transform: rotate(2deg); }
-    .feature:nth-of-type(4) img { transform: rotate(-1.5deg); }
 
     .feature-copy {
-      position: relative;
-      z-index: 2;
-      max-width: 590px;
+      width: min(100%, 1050px);
       font-size: clamp(1.2rem, 1.65vw, 1.65rem);
       line-height: 1.7;
     }
 
     .feature-copy p { margin: 0 0 1.2em; }
 
+    .feature img {
+      display: block;
+      width: min(100%, 1250px);
+      height: auto;
+      object-fit: contain;
+      transform: none;
+      margin: 0;
+    }
+
     .next-steps {
-      max-width: 720px;
+      max-width: 900px;
       margin: 0 auto;
       padding-top: 10px;
+      font-size: clamp(1.1rem, 1.4vw, 1.35rem);
     }
 
     h2 {
@@ -96,22 +84,12 @@
         margin-bottom: 65px;
       }
 
-      .feature,
-      .feature.reverse {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 30px;
-        margin-bottom: 100px;
+      .feature {
+        gap: 28px;
+        margin-bottom: 95px;
       }
 
-      .feature img {
-        width: 100%;
-        max-width: 100%;
-        margin-left: 0;
-      }
-
-      .feature-copy { max-width: none; }
-      .feature.reverse img { grid-row: 1; }
-      .feature.reverse .feature-copy { grid-row: 2; }
+      .feature-copy { font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -120,13 +98,13 @@
     <h1 class="page-title">Welcome to debugging the human plumbing system</h1>
 
     <section class="feature">
-      <img src="3.png" alt="Medical collage">
       <div class="feature-copy">
         <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
       </div>
+      <img src="3.png" alt="Medical collage">
     </section>
 
-    <section class="feature reverse">
+    <section class="feature">
       <div class="feature-copy">
         <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
 
@@ -136,10 +114,10 @@
     </section>
 
     <section class="feature">
-      <img src="5.png" alt="Medical collage">
       <div class="feature-copy">
         <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
       </div>
+      <img src="5.png" alt="Medical collage">
     </section>
 
     <section class="next-steps">
