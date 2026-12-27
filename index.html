@@ -7,59 +7,173 @@
   <meta name="description" content="Debugging the human plumbing system: a patient-led collective exploring gastrointestinal volume intolerance, visceral hypersensitivity and the missing puzzle pieces.">
   <title>Meat Plumbing</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
-      margin: 40px;
+      margin: 0;
       background: #131b39;
       color: #ECE2D0;
       font-family: Arial, Helvetica, sans-serif;
       font-size: 17px;
       line-height: 1.6;
     }
-    a {
-      color: #ECE2D0;
+
+    a { color: #ECE2D0; }
+
+    .page {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      padding: 54px 34px 90px;
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(320px, 620px) minmax(180px, 1fr);
+      column-gap: clamp(24px, 4vw, 72px);
+      align-items: start;
     }
-    h1, h2, h3 {
+
+    .copy {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    h1, h2 {
       font-size: inherit;
       font-weight: bold;
-      margin-top: 2em;
+      line-height: 1.45;
+      margin: 2em 0 1em;
     }
-    p {
-      margin: 1em 0;
+
+    h1 { margin-top: 0; }
+    p { margin: 1em 0; }
+
+    .side {
+      grid-row: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      padding-top: 80px;
     }
-    @media (max-width: 600px) {
-      body {
-        margin: 24px;
+
+    .left { grid-column: 1; }
+    .right { grid-column: 3; padding-top: 190px; }
+
+    .side img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .left img:nth-child(1) {
+      width: 92%;
+      margin-left: 2%;
+      transform: rotate(-2deg);
+    }
+
+    .left img:nth-child(2) {
+      width: 76%;
+      margin-left: 18%;
+      transform: rotate(2deg);
+    }
+
+    .right img:nth-child(1) {
+      width: 82%;
+      margin-left: 12%;
+      transform: rotate(2deg);
+    }
+
+    .right img:nth-child(2) {
+      width: 96%;
+      margin-left: 0;
+      transform: rotate(-1.5deg);
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 30px 22px 60px;
+      }
+
+      .copy { grid-column: 1; grid-row: 1; }
+
+      .side {
+        grid-column: 1;
+        grid-row: auto;
+        padding: 28px 0 0;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .side img,
+      .left img:nth-child(1),
+      .left img:nth-child(2),
+      .right img:nth-child(1),
+      .right img:nth-child(2) {
+        width: calc(50% - 9px);
+        max-width: calc(50% - 9px);
+        margin: 0;
+      }
+
+      .left { order: 2; }
+      .right { order: 3; }
+    }
+
+    @media (max-width: 520px) {
+      .side { gap: 12px; }
+      .side img,
+      .left img:nth-child(1),
+      .left img:nth-child(2),
+      .right img:nth-child(1),
+      .right img:nth-child(2) {
+        width: calc(50% - 6px);
+        max-width: calc(50% - 6px);
       }
     }
   </style>
 </head>
 <body>
-  <h1>Welcome to debugging the human plumbing system</h1>
+  <div class="page">
+    <aside class="side left" aria-label="Collage images">
+      <img src="3.png" alt="Medical collage">
+      <img src="4.png" alt="Medical collage">
+    </aside>
 
-  <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
+    <main class="copy">
+      <h1>Welcome to debugging the human plumbing system</h1>
 
-  <h2>What if the problem is not what goes in, but how much?</h2>
+      <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
 
-  <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
+      <h2>What if the problem is not what goes in, but how much?</h2>
 
-  <p>Not just a question of what you eat or drink, but how much your system can handle.</p>
+      <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
 
-  <p>In scientific jargon, you might have encountered the words of visceral hypersensitivity, IBS, gastric accommodation. This knowledge alone has not really helped you till now, which is, dear reader, why you and I meet here.</p>
+      <p>Not just a question of what you eat or drink, but how much your system can handle.</p>
 
-  <h2>One patient rarely has the whole map. Together, we can build it.</h2>
+      <p>In scientific jargon, you might have encountered the words of visceral hypersensitivity, IBS, gastric accommodation. This knowledge alone has not really helped you till now, which is, dear reader, why you and I meet here.</p>
 
-  <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
+      <h2>One patient rarely has the whole map. Together, we can build it.</h2>
 
-  <p>Will you crowdsource the missing puzzle pieces with us?</p>
+      <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
 
-  <h2>Next steps towards your healing era</h2>
+      <p>Will you crowdsource the missing puzzle pieces with us?</p>
 
-  <p><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat">Hop onto the community chat</a></p>
+      <h2>Next steps towards your healing era</h2>
 
-  <p><a href="#problem">Dig into the lore behind this site</a></p>
+      <p><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat">Hop onto the community chat</a></p>
 
-  <p><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto">Read the Volume Intolerance Manifesto (its not long, I promise)</a></p>
+      <p><a href="#problem">Dig into the lore behind this site</a></p>
 
-  <p>Meat Plumbing · Debugging the human plumbing system</p>
+      <p><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto">Read the Volume Intolerance Manifesto (its not long, I promise)</a></p>
+
+      <p>Meat Plumbing · Debugging the human plumbing system</p>
+    </main>
+
+    <aside class="side right" aria-label="Collage images">
+      <img src="5.png" alt="Medical collage">
+      <img src="6.png" alt="Medical collage">
+    </aside>
+  </div>
 </body>
 </html>
