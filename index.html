@@ -25,29 +25,40 @@
       margin: 0 auto;
       padding: 54px 34px 90px;
       display: grid;
-      grid-template-columns: minmax(180px, 1fr) minmax(320px, 620px) minmax(180px, 1fr);
-      column-gap: clamp(24px, 4vw, 72px);
+      grid-template-columns: minmax(260px, 1fr) minmax(340px, 560px) minmax(260px, 1fr);
+      column-gap: clamp(18px, 2vw, 34px);
+      row-gap: 28px;
       align-items: start;
+    }
+
+    .page-title {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin: 0 0 12px;
+      font-size: clamp(3.2rem, 7.2vw, 8.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      font-weight: 800;
+      max-width: 100%;
     }
 
     .copy {
       grid-column: 2;
-      grid-row: 1;
+      grid-row: 2;
       min-width: 0;
     }
 
-    h1, h2 {
+    h2 {
       font-size: inherit;
       font-weight: bold;
       line-height: 1.45;
       margin: 2em 0 1em;
     }
 
-    h1 { margin-top: 0; }
     p { margin: 1em 0; }
 
     .side {
-      grid-row: 1;
+      grid-row: 2;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -55,8 +66,8 @@
       padding-top: 80px;
     }
 
-    .left { grid-column: 1; }
-    .right { grid-column: 3; padding-top: 190px; }
+    .left { grid-column: 1; padding-top: 70px; }
+    .right { grid-column: 3; padding-top: 230px; }
 
     .side img {
       display: block;
@@ -66,25 +77,25 @@
     }
 
     .left img:nth-child(1) {
-      width: 92%;
-      margin-left: 2%;
+      width: 100%;
+      margin-left: 0;
       transform: rotate(-2deg);
     }
 
     .left img:nth-child(2) {
-      width: 76%;
-      margin-left: 18%;
-      transform: rotate(2deg);
-    }
-
-    .right img:nth-child(1) {
-      width: 82%;
+      width: 88%;
       margin-left: 12%;
       transform: rotate(2deg);
     }
 
+    .right img:nth-child(1) {
+      width: 94%;
+      margin-left: 6%;
+      transform: rotate(2deg);
+    }
+
     .right img:nth-child(2) {
-      width: 96%;
+      width: 100%;
       margin-left: 0;
       transform: rotate(-1.5deg);
     }
@@ -95,7 +106,14 @@
         padding: 30px 22px 60px;
       }
 
-      .copy { grid-column: 1; grid-row: 1; }
+      .page-title {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: clamp(3rem, 12vw, 5.5rem);
+        margin-bottom: 8px;
+      }
+
+      .copy { grid-column: 1; grid-row: 2; }
 
       .side {
         grid-column: 1;
@@ -116,8 +134,8 @@
         margin: 0;
       }
 
-      .left { order: 2; }
-      .right { order: 3; }
+      .left { order: 3; }
+      .right { order: 4; }
     }
 
     @media (max-width: 520px) {
@@ -135,14 +153,14 @@
 </head>
 <body>
   <div class="page">
+    <h1 class="page-title">Welcome to debugging the human plumbing system</h1>
+
     <aside class="side left" aria-label="Collage images">
       <img src="3.png" alt="Medical collage">
       <img src="4.png" alt="Medical collage">
     </aside>
 
     <main class="copy">
-      <h1>Welcome to debugging the human plumbing system</h1>
-
       <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
 
       <h2>What if the problem is not what goes in, but how much?</h2>
