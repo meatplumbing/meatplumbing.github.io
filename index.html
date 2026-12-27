@@ -3,135 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#112b3b">
+  <meta name="theme-color" content="#1E2749">
   <meta name="description" content="Debugging the human plumbing system: a patient-led collective exploring gastrointestinal volume intolerance, visceral hypersensitivity and the missing puzzle pieces.">
-  <title>Meat Plumbing — Debugging the Human Plumbing System</title>
+  <title>Meat Plumbing</title>
   <style>
-    :root{--ink:#112b3b;--paper:#f8f6f2;--red:#942e1f;--line:rgba(17,43,59,.2);--muted:#61717a;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-    a{color:inherit}
-    .topline{height:7px;background:var(--red)}
-    header{max-width:1180px;margin:auto;padding:25px 6vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .brand{font:700 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-    .brand span{color:var(--red)}
-    nav{display:flex;gap:25px;flex-wrap:wrap}
-    nav a{font:12px var(--mono);text-decoration:none;text-transform:uppercase;letter-spacing:.08em}
-    nav a:hover,.text-link:hover{color:var(--red)}
-    .wrap{max-width:1180px;margin:auto;padding:0 6vw}
-    .hero{padding:90px 0 76px;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .hero:after{content:"";position:absolute;right:7%;top:60px;width:260px;height:260px;border:1px solid rgba(148,46,31,.35);border-radius:50%;box-shadow:0 0 0 28px rgba(148,46,31,.035),0 0 0 56px rgba(148,46,31,.025);pointer-events:none}
-    .kicker,.index,.micro{font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--red)}
-    h1{font-size:clamp(48px,8vw,100px);line-height:.98;letter-spacing:-.065em;max-width:900px;margin:25px 0 28px;font-weight:750;position:relative;z-index:1}
-    h1 em{font-style:normal;color:var(--red)}
-    .hero-intro{font-size:clamp(19px,2.2vw,25px);max-width:730px;line-height:1.45;margin:0}
-    .stamp{margin-top:42px;display:inline-flex;align-items:center;gap:12px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em}
-    .stamp:before{content:"";width:34px;height:1px;background:var(--red)}
-    .section{padding:76px 0;border-bottom:1px solid var(--line)}
-    .section-grid{display:grid;grid-template-columns:180px 1fr;gap:40px}
-    .index{padding-top:10px}
-    h2{font-size:clamp(29px,4vw,48px);line-height:1.08;letter-spacing:-.045em;margin:0 0 24px;max-width:800px}
-    .copy{max-width:760px;font-size:18px}
-    .copy p{margin:0 0 22px}
-    .copy strong{color:var(--red)}
-    .quote{border-left:3px solid var(--red);padding:18px 25px;margin:32px 0;background:rgba(17,43,59,.045);font-size:21px;line-height:1.45}
-    .terms{display:flex;gap:9px;flex-wrap:wrap;margin:27px 0}
-    .term{border:1px solid var(--line);padding:8px 12px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em}
-    .collective{background:var(--ink);color:var(--paper);padding:82px 0}
-    .collective .index{color:#d58b7d}
-    .collective h2{max-width:750px}
-    .collective .copy{color:#e6e8e7}
-    .collective .copy strong{color:#e5a69a}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}
-    .step{background:var(--paper);color:var(--ink);padding:25px;min-height:185px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
-    .step:hover{background:#eee9e1}
-    .step .num{font:11px var(--mono);color:var(--red)}
-    .step h3{font-size:21px;line-height:1.2;margin:25px 0 0;letter-spacing:-.02em}
-    .step .arrow{font:20px var(--mono);align-self:flex-end;color:var(--red)}
-    .foot{padding:30px 0 45px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-    .foot a{text-decoration:none}
-    @media(max-width:700px){header{align-items:flex-start;flex-direction:column}nav{gap:15px}.hero{padding:65px 0}.hero:after{right:-110px;top:35px;width:210px;height:210px}.section-grid{grid-template-columns:1fr;gap:18px}.section{padding:55px 0}.steps{grid-template-columns:1fr}.step{min-height:145px}.copy{font-size:17px}}
+    body {
+      margin: 40px;
+      background: #1E2749;
+      color: #ECE2D0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    a {
+      color: #ECE2D0;
+    }
+    h1, h2, h3 {
+      font-size: inherit;
+      font-weight: bold;
+      margin-top: 2em;
+    }
+    p {
+      margin: 1em 0;
+    }
+    @media (max-width: 600px) {
+      body {
+        margin: 24px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="topline"></div>
-  <header>
-    <a class="brand" href="#top">MEAT <span>/</span> PLUMBING</a>
-    <nav aria-label="Main navigation">
-      <a href="#problem">The problem</a>
-      <a href="#collective">The collective</a>
-      <a href="#next-steps">Next steps</a>
-    </nav>
-  </header>
+  <h1>Welcome to debugging the human plumbing system</h1>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap">
-        <div class="kicker">Field notes · Human gastrointestinal system · 001</div>
-        <h1>Welcome to debugging the <em>human plumbing system</em></h1>
-        <p class="hero-intro">Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
-        <div class="stamp">An open investigation into the gut</div>
-      </div>
-    </section>
+  <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
 
-    <section class="section" id="problem">
-      <div class="wrap section-grid">
-        <div class="index">01 / The hypothesis</div>
-        <div class="copy">
-          <h2>What if the problem is not what goes in, but how much?</h2>
-          <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
-          <div class="quote">Not just a question of <strong>what</strong> you eat or drink, but <strong>how much</strong> your system can handle.</div>
-          <p>In scientific jargon, you might have encountered the words of visceral hypersensitivity, IBS, gastric accommodation. This knowledge alone has not really helped you till now, which is, dear reader, why you and I meet here.</p>
-          <div class="terms">
-            <span class="term">Visceral hypersensitivity</span>
-            <span class="term">IBS</span>
-            <span class="term">Gastric accommodation</span>
-            <span class="term">Volume threshold</span>
-          </div>
-        </div>
-      </div>
-    </section>
+  <h2>What if the problem is not what goes in, but how much?</h2>
 
-    <section class="collective" id="collective">
-      <div class="wrap section-grid">
-        <div class="index">02 / Collective intelligence</div>
-        <div class="copy">
-          <h2>One patient rarely has the whole map. Together, we can build it.</h2>
-          <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
-          <p>Will you crowdsource the missing puzzle pieces with us?</p>
-        </div>
-      </div>
-    </section>
+  <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
 
-    <section class="section" id="next-steps">
-      <div class="wrap">
-        <div class="index">03 / Next steps</div>
-        <h2>Next steps towards your healing era</h2>
-        <div class="steps">
-          <a class="step" href="mailto:volumeintolerance@gmail.com?subject=Community%20chat">
-            <span class="num">01 — CONNECT</span>
-            <h3>Hop onto the community chat</h3>
-            <span class="arrow">↗</span>
-          </a>
-          <a class="step" href="#problem">
-            <span class="num">02 — INVESTIGATE</span>
-            <h3>Dig into the lore behind this site</h3>
-            <span class="arrow">↓</span>
-          </a>
-          <a class="step" href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto">
-            <span class="num">03 — READ</span>
-            <h3>Read the Volume Intolerance Manifesto (its not long, I promise)</h3>
-            <span class="arrow">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+  <p>Not just a question of what you eat or drink, but how much your system can handle.</p>
 
-  <footer class="wrap foot">
-    <span>Meat Plumbing · Debugging the human plumbing system</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  <p>In scientific jargon, you might have encountered the words of visceral hypersensitivity, IBS, gastric accommodation. This knowledge alone has not really helped you till now, which is, dear reader, why you and I meet here.</p>
+
+  <h2>One patient rarely has the whole map. Together, we can build it.</h2>
+
+  <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
+
+  <p>Will you crowdsource the missing puzzle pieces with us?</p>
+
+  <h2>Next steps towards your healing era</h2>
+
+  <p><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat">Hop onto the community chat</a></p>
+
+  <p><a href="#problem">Dig into the lore behind this site</a></p>
+
+  <p><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto">Read the Volume Intolerance Manifesto (its not long, I promise)</a></p>
+
+  <p>Meat Plumbing · Debugging the human plumbing system</p>
 </body>
 </html>
