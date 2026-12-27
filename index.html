@@ -24,28 +24,50 @@
       width: min(1700px, 100%);
       margin: 0 auto;
       padding: 54px 34px 90px;
-      display: grid;
-      grid-template-columns: minmax(320px, 1fr) minmax(300px, 440px) minmax(320px, 1fr);
-      column-gap: clamp(28px, 3vw, 54px);
-      row-gap: 28px;
-      align-items: start;
     }
 
     .page-title {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      margin: 0 0 12px;
+      margin: 0 0 110px;
       font-size: clamp(3.2rem, 7.2vw, 8.5rem);
       line-height: 0.98;
       letter-spacing: -0.065em;
       font-weight: 800;
-      max-width: 100%;
     }
 
-    .copy {
-      grid-column: 2;
-      grid-row: 2;
-      min-width: 0;
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      align-items: center;
+      column-gap: clamp(48px, 8vw, 130px);
+      margin: 0 0 190px;
+    }
+
+    .feature.reverse {
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .feature img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .feature:nth-of-type(2) img { transform: rotate(-2deg); }
+    .feature:nth-of-type(3) img { transform: rotate(2deg); }
+    .feature:nth-of-type(4) img { transform: rotate(-1.5deg); }
+
+    .feature-copy {
+      max-width: 590px;
+      font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+    }
+
+    .feature-copy p { margin: 0 0 1.2em; }
+
+    .next-steps {
+      max-width: 720px;
+      margin: 0 auto;
+      padding-top: 10px;
     }
 
     h2 {
@@ -55,144 +77,64 @@
       margin: 2em 0 1em;
     }
 
-    p { margin: 1em 0; }
-
-    .side {
-      grid-row: 2;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 150px;
-      padding-top: 80px;
-    }
-
-    .left { grid-column: 1; padding-top: 70px; }
-    .right { grid-column: 3; padding-top: 230px; }
-
-    .side img {
-      display: block;
-      height: auto;
-      width: 138%;
-      max-width: none;
-      object-fit: contain;
-    }
-
-    .left img:nth-child(1) {
-      width: 138%;
-      margin-left: -12%;
-      transform: rotate(-2deg);
-    }
-
-    .left img:nth-child(2) {
-      width: 128%;
-      margin-left: 2%;
-      transform: rotate(2deg);
-    }
-
-    .right img:nth-child(1) {
-      width: 132%;
-      margin-left: -30%;
-      transform: rotate(2deg);
-    }
-
-    .right img:nth-child(2) {
-      width: 140%;
-      margin-left: -35%;
-      transform: rotate(-1.5deg);
-    }
+    .next-steps h2 { margin-top: 0; }
+    .next-steps p { margin: 1em 0; }
 
     @media (max-width: 900px) {
-      .page {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 30px 22px 60px;
-      }
+      .page { padding: 30px 22px 60px; }
 
       .page-title {
-        grid-column: 1;
-        grid-row: 1;
         font-size: clamp(3rem, 12vw, 5.5rem);
-        margin-bottom: 8px;
+        margin-bottom: 65px;
       }
 
-      .copy { grid-column: 1; grid-row: 2; }
-
-      .side {
-        grid-column: 1;
-        grid-row: auto;
-        padding: 28px 0 0;
-        flex-direction: column;
-        align-items: center;
-        gap: 64px;
+      .feature,
+      .feature.reverse {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 30px;
+        margin-bottom: 100px;
       }
 
-      .side img,
-      .left img:nth-child(1),
-      .left img:nth-child(2),
-      .right img:nth-child(1),
-      .right img:nth-child(2) {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-      }
-
-      .left { order: 3; }
-      .right { order: 4; }
-    }
-
-    @media (max-width: 520px) {
-      .side { gap: 44px; }
-      .side img,
-      .left img:nth-child(1),
-      .left img:nth-child(2),
-      .right img:nth-child(1),
-      .right img:nth-child(2) {
-        width: 100%;
-        max-width: 100%;
-      }
+      .feature-copy { max-width: none; }
+      .feature.reverse img { grid-row: 1; }
+      .feature.reverse .feature-copy { grid-row: 2; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
+  <main class="page">
     <h1 class="page-title">Welcome to debugging the human plumbing system</h1>
 
-    <aside class="side left" aria-label="Collage images">
+    <section class="feature">
       <img src="3.png" alt="Medical collage">
+      <div class="feature-copy">
+        <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
+      </div>
+    </section>
+
+    <section class="feature reverse">
+      <div class="feature-copy">
+        <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
+
+        <p>In scientific jargon, you might have encountered the words of visceral hypersensitivity, IBS, gastric accommodation. This knowledge alone has not really helped you till now, which is, dear reader, why you and I meet here.</p>
+      </div>
       <img src="4.png" alt="Medical collage">
-    </aside>
+    </section>
 
-    <main class="copy">
-      <p>Do you experience severe abdominal pain or nausea without a clear cause? Or do your diagnoses not explain the severity? Then you have come to the right place.</p>
-
-      <h2>What if the problem is not what goes in, but how much?</h2>
-
-      <p>Let’s take a deep dive into the problem. Forget trigger foods and elimination diets. What if the only real pattern to your symptoms is pure physics—the more volume you put in, the worse the system crashes? As if you are intolerant to a certain volume threshold?</p>
-
-      <p>Not just a question of what you eat or drink, but how much your system can handle.</p>
-
-      <p>In scientific jargon, you might have encountered the words of visceral hypersensitivity, IBS, gastric accommodation. This knowledge alone has not really helped you till now, which is, dear reader, why you and I meet here.</p>
-
-      <h2>One patient rarely has the whole map. Together, we can build it.</h2>
-
-      <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
-
-      <p>Will you crowdsource the missing puzzle pieces with us?</p>
-
-      <h2>Next steps towards your healing era</h2>
-
-      <p><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat">Hop onto the community chat</a></p>
-
-      <p><a href="#problem">Dig into the lore behind this site</a></p>
-
-      <p><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto">Read the Volume Intolerance Manifesto (its not long, I promise)</a></p>
-
-      <p>Meat Plumbing · Debugging the human plumbing system</p>
-    </main>
-
-    <aside class="side right" aria-label="Collage images">
+    <section class="feature">
       <img src="5.png" alt="Medical collage">
-      <img src="6.png" alt="Medical collage">
-    </aside>
-  </div>
+      <div class="feature-copy">
+        <p>Together, as a group, as a collective, where we all join forces, we can gather experience, knowledge, off-label treatment options, blacklist doctors, and be a light in the maze of the bureaucratic government. You would not have to do anything more than to show up with what you already know. When one of us finds a puzzle piece (a new treatment, an interesting paper, a helpful doctor) they will let the others know.</p>
+      </div>
+    </section>
+
+    <section class="next-steps">
+      <h2>Next steps towards your healing era</h2>
+      <p><a href="mailto:volumeintolerance@gmail.com?subject=Community%20chat">Hop onto the community chat</a></p>
+      <p><a href="#problem">Dig into the lore behind this site</a></p>
+      <p><a href="mailto:volumeintolerance@gmail.com?subject=Volume%20Intolerance%20Manifesto">Read the Volume Intolerance Manifesto (its not long, I promise)</a></p>
+      <p>Meat Plumbing · Debugging the human plumbing system</p>
+    </section>
+  </main>
 </body>
 </html>
